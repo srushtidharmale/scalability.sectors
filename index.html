@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Srushti Dharmale, Creative Portfolio</title>
+  <meta name="description" content="Srushti Dharmale, fashion styling, art direction, branding, and UI UX portfolio. Based in Baltimore, Maryland.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-warm: #F0EBE3;
+      --ink: #1F1812;
+      --ink-soft: #4A3C2E;
+      --muted: #8B7A65;
+      --line: rgba(31, 24, 18, 0.12);
+      --accent: #6B4F3B;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 0.5px solid var(--line);
+      z-index: 100;
+      padding: 1.25rem 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .logo {
+      font-family: var(--serif);
+      font-size: 18px;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-size: 11px;
+    }
+
+    .nav-links a {
+      color: var(--ink-soft);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* HERO */
+    .hero {
+      padding: 6rem 0 5rem;
+      border-bottom: 0.5px solid var(--line);
+    }
+
+    .eyebrow {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(36px, 6vw, 68px);
+      line-height: 1.05;
+      font-weight: 400;
+      margin-bottom: 2rem;
+      max-width: 900px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--ink-soft);
+      line-height: 1.8;
+      max-width: 600px;
+      margin-bottom: 3rem;
+    }
+
+    .tags {
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* SECTION HEADERS */
+    section { padding: 6rem 0; }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4rem;
+      border-bottom: 0.5px solid var(--line);
+      padding-bottom: 1.5rem;
+    }
+
+    .section-header h2 {
+      font-family: var(--serif);
+      font-size: 36px;
+      font-weight: 400;
+    }
+
+    .section-header span {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* PROJECTS */
+    .project {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-bottom: 6rem;
+    }
+
+    .project:last-child { margin-bottom: 0; }
+
+    .project.reverse .project-image { order: 2; }
+    .project.reverse .project-text { order: 1; }
+
+    .project-image {
+      aspect-ratio: 4/5;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-image-1 { background: #E8DFD3; }
+    .project-image-2 { background: #1A1A1A; }
+    .project-image-3 { background: #F0EBE3; padding: 2rem; }
+    .project-image-4 { background: #2C1F1A; }
+
+    .project-image .corner-label {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .project-image-1 .corner-label, .project-image-3 .corner-label { color: #4A3621; }
+    .project-image-2 .corner-label, .project-image-4 .corner-label { color: #A89F8E; }
+
+    .project-text .category {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .project-text h3 {
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+    }
+
+    .project-text p.desc {
+      font-size: 15px;
+      color: var(--ink-soft);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-text .meta {
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* QUANTRA MOCK */
+    .quantra-mock {
+      text-align: center;
+    }
+    .quantra-mock .brand {
+      font-family: var(--serif);
+      font-size: 52px;
+      color: #F5F1EA;
+      letter-spacing: 0.04em;
+      font-weight: 300;
+    }
+    .quantra-mock .tagline {
+      font-size: 10px;
+      color: #A89F8E;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      margin-top: 12px;
+    }
+
+    /* DSA MOCK */
+    .dsa-mock {
+      background: white;
+      border-radius: 20px;
+      padding: 1.5rem;
+      width: 100%;
+      max-width: 220px;
+      box-shadow: 0 1px 0 #D5CCBE;
+    }
+    .dsa-mock .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .dsa-mock .header span:first-child {
+      font-size: 10px;
+      color: #6B4F3B;
+      letter-spacing: 0.15em;
+      font-weight: 500;
+    }
+    .dsa-mock .header span:last-child {
+      font-size: 10px;
+      color: #A88B6F;
+    }
+    .dsa-mock h4 {
+      font-family: var(--serif);
+      font-size: 18px;
+      color: #2C2418;
+      margin-bottom: 0.5rem;
+      font-weight: 400;
+    }
+    .dsa-mock .topic {
+      font-size: 12px;
+      color: #6B4F3B;
+      line-height: 1.5;
+      margin-bottom: 1.25rem;
+    }
+    .dsa-mock .progress-bar {
+      height: 4px;
+      background: #E8DFD3;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .dsa-mock .progress-fill {
+      height: 100%;
+      width: 65%;
+      background: #6B4F3B;
+      border-radius: 2px;
+    }
+    .dsa-mock .progress-text {
+      font-size: 10px;
+      color: #A88B6F;
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    /* ABOUT */
+    .about {
+      background: var(--surface-warm);
+      border-top: 0.5px solid var(--line);
+      border-bottom: 0.5px solid var(--line);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 4rem;
+    }
+
+    .about-label {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .about-grid .lead {
+      font-family: var(--serif);
+      font-size: 26px;
+      line-height: 1.5;
+      font-weight: 400;
+      margin-bottom: 2rem;
+      color: var(--ink);
+    }
+
+    .about-grid p.sub {
+      font-size: 15px;
+      color: var(--ink-soft);
+      line-height: 1.8;
+    }
+
+    /* DISCIPLINES */
+    .disciplines-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 0.5px solid var(--line);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .discipline {
+      background: var(--surface);
+      padding: 2rem 1.5rem;
+    }
+
+    .discipline svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--ink-soft);
+      fill: none;
+      stroke-width: 1.5;
+      margin-bottom: 1rem;
+    }
+
+    .discipline h4 {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    .discipline p {
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.6;
+    }
+
+    /* CONTACT */
+    .contact {
+      text-align: center;
+      border-top: 0.5px solid var(--line);
+    }
+
+    .contact .eyebrow {
+      font-style: normal;
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .contact h2 {
+      font-family: var(--serif);
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 400;
+      margin-bottom: 1.5rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.2;
+    }
+
+    .contact p {
+      font-size: 15px;
+      color: var(--ink-soft);
+      line-height: 1.8;
+      max-width: 520px;
+      margin: 0 auto 3rem;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 4rem;
+    }
+
+    .contact-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border: 0.5px solid var(--line);
+      border-radius: 4px;
+      font-size: 14px;
+      color: var(--ink);
+      text-decoration: none;
+      background: var(--surface);
+      transition: all 0.2s;
+    }
+
+    .contact-links a:hover {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .contact-links svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    footer {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+      padding-bottom: 2rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .container { padding: 0 1.25rem; }
+      .hero { padding: 4rem 0 3rem; }
+      section { padding: 4rem 0; }
+      .project, .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .project.reverse .project-image { order: 1; }
+      .project.reverse .project-text { order: 2; }
+      .disciplines-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { gap: 1.25rem; }
+      .section-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+      .tags { gap: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <span class="logo">Srushti Dharmale</span>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container">
+    <p class="eyebrow">Creative practice, est. 2023</p>
+    <h1>Styling, art direction and visual storytelling, with a researcher's eye for detail.</h1>
+    <p class="hero-sub">I build visual worlds at the intersection of fashion, brand, and interface. Trained in computer science, drawn to fabric, frame and feeling. Currently based in Baltimore, working across editorial styling, creative direction, and product design.</p>
+    <div class="tags">
+      <span>Fashion styling</span>
+      <span>Art direction</span>
+      <span>Branding</span>
+      <span>UI UX</span>
+    </div>
+  </div>
+</header>
+
+<!-- WORK -->
+<section id="work">
+  <div class="container">
+    <div class="section-header">
+      <h2>Selected work</h2>
+      <span>2023 to 2026</span>
+    </div>
+
+    <!-- Project 1 -->
+    <article class="project">
+      <div class="project-image project-image-1">
+        <svg viewBox="0 0 200 250" style="width: 60%; height: 60%;" aria-hidden="true">
+          <ellipse cx="100" cy="60" rx="28" ry="32" fill="#6B4F3B"/>
+          <path d="M 60 90 Q 100 100 140 90 L 145 220 Q 100 230 55 220 Z" fill="#A88B6F"/>
+          <rect x="72" y="105" width="56" height="40" fill="#8B6F54"/>
+        </svg>
+        <span class="corner-label">Editorial 01</span>
+      </div>
+      <div class="project-text">
+        <p class="category">Styling, art direction</p>
+        <h3>Earth tones, soft structure</h3>
+        <p class="desc">A wardrobe and props study built around warm neutrals and natural fibers. Curated linen layering, raw silk accents, and matte ceramic objects for a slow editorial shoot.</p>
+        <p class="meta">UMBC Cultural Showcase, 2025</p>
+      </div>
+    </article>
+
+    <!-- Project 2 -->
+    <article class="project reverse">
+      <div class="project-image project-image-2">
+        <div class="quantra-mock">
+          <p class="brand">Quantra</p>
+          <p class="tagline">content studio</p>
+        </div>
+        <span class="corner-label">Identity 02</span>
+      </div>
+      <div class="project-text">
+        <p class="category">Brand identity</p>
+        <h3>Quantra, content studio</h3>
+        <p class="desc">A full identity system for an AI powered content studio. Wordmark, palette, type pairings, and editorial layouts built for clarity and quiet confidence across digital touchpoints.</p>
+        <p class="meta">Founder, 2025</p>
+      </div>
+    </article>
+
+    <!-- Project 3 -->
+    <article class="project">
+      <div class="project-image project-image-3">
+        <div class="dsa-mock">
+          <div class="header">
+            <span>DSA DAILY</span>
+            <span>Day 47</span>
+          </div>
+          <h4>Today's focus</h4>
+          <p class="topic">Two pointer technique on sorted arrays</p>
+          <div class="progress-bar"><div class="progress-fill"></div></div>
+          <p class="progress-text">65% complete</p>
+        </div>
+        <span class="corner-label">Product 03</span>
+      </div>
+      <div class="project-text">
+        <p class="category">UI UX, product design</p>
+        <h3>DSA Daily, mobile app</h3>
+        <p class="desc">A quiet, ritual driven study companion for computer science fundamentals. Designed the full interaction model, type system, and warm minimal palette. Built in React Native.</p>
+        <p class="meta">Independent, 2026</p>
+      </div>
+    </article>
+
+    <!-- Project 4 -->
+    <article class="project reverse">
+      <div class="project-image project-image-4">
+        <svg viewBox="0 0 200 250" style="width: 80%; height: 80%;" aria-hidden="true">
+          <rect x="20" y="30" width="50" height="180" fill="#5C3A28" opacity="0.7"/>
+          <rect x="80" y="50" width="50" height="160" fill="#8B6F54" opacity="0.7"/>
+          <rect x="140" y="40" width="40" height="170" fill="#A88B6F" opacity="0.7"/>
+          <circle cx="100" cy="220" r="8" fill="#F5C892"/>
+        </svg>
+        <span class="corner-label">Production 04</span>
+      </div>
+      <div class="project-text">
+        <p class="category">Creative direction, events</p>
+        <h3>Cultural showcase series</h3>
+        <p class="desc">Visual identity, stage styling, wardrobe direction, and photography coordination for a 150 plus attendee cultural production. Treated the stage like a living photograph.</p>
+        <p class="meta">UMBC, 2024 to 2025</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <div class="container">
+    <div class="about-grid">
+      <p class="about-label">About</p>
+      <div>
+        <p class="lead">I am a PhD candidate in Computer Science at UMBC, transitioning from a master's background in Computer Science and Management. My creative practice grew alongside my research, in cultural team rooms, on stages, behind cameras, and inside design files.</p>
+        <p class="sub">I gravitate toward studios that treat creativity as a craft. I care about the temperature of a frame, the drape of a sleeve, the rhythm of a layout, and the small decisions that make a piece feel considered.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISCIPLINES -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <h2>Disciplines</h2>
+      <span>Four core practices</span>
+    </div>
+    <div class="disciplines-grid">
+      <div class="discipline">
+        <svg viewBox="0 0 24 24"><path d="M12 2v6m-6 4l6-4 6 4M3 22h18M5 22V12h14v10"/></svg>
+        <h4>Styling</h4>
+        <p>Wardrobe curation, mood boards, on set styling</p>
+      </div>
+      <div class="discipline">
+        <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M7 6V4h10v2"/></svg>
+        <h4>Art direction</h4>
+        <p>Visual concept, shot planning, set styling</p>
+      </div>
+      <div class="discipline">
+        <svg viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+        <h4>Branding</h4>
+        <p>Identity systems, type, palette, voice</p>
+      </div>
+      <div class="discipline">
+        <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg>
+        <h4>UI UX</h4>
+        <p>Product design, mobile flows, design systems</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="container">
+    <p class="eyebrow">Get in touch</p>
+    <h2>Let's make something quiet and considered.</h2>
+    <p>Open to creative assistant roles, studio collaborations, styling work, and product design projects.</p>
+    <div class="contact-links">
+      <a href="mailto:srushtd1@umbc.edu">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/></svg>
+        srushtd1@umbc.edu
+      </a>
+      <a href="https://github.com/srushtidharmale" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+  <footer>Srushti Dharmale, Baltimore, MD</footer>
+</section>
+
+</body>
+</html>
